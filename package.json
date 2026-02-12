@@ -1,0 +1,30 @@
+{
+    "manifest_version": 3,
+    "name": "Jira Slam Dunk",
+    "version": "1.0.0",
+    "description": "Celebrate when Jira issues move to Done.",
+    "permissions": ["storage"],
+    "host_permissions": ["https://*.atlassian.net/*"],
+    "background": {
+      "service_worker": "background.js",
+      "type": "module"
+    },
+    "content_scripts": [
+      {
+        "matches": ["https://*.atlassian.net/*"],
+        "js": ["content.js"],
+        "run_at": "document_idle"
+      }
+    ],
+    "web_accessible_resources": [
+      {
+        "resources": ["injected/network-hook.js"],
+        "matches": ["https://*.atlassian.net/*"]
+      }
+    ],
+    "options_page": "options.html",
+    "icons": {
+      "128": "assets/icon128.png"
+    }
+  }
+  

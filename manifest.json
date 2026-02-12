@@ -1,0 +1,32 @@
+{
+    "manifest_version": 3,
+    "name": "Jira Buckets",
+    "version": "1.0.0",
+    "description": "Celebrate when Jira issues move to Done.",
+    "permissions": ["storage"],
+    "host_permissions": [
+      "https://*.atlassian.net/*"
+    ],
+    "background": {
+      "service_worker": "background/service-worker.js",
+      "type": "module"
+    },
+    "content_scripts": [
+      {
+        "matches": ["https://*.atlassian.net/*"],
+        "js": ["content/content.js"],
+        "run_at": "document_idle"
+      }
+    ],
+    "web_accessible_resources": [
+      {
+        "resources": ["injected/network-hook.js"],
+        "matches": ["https://*.atlassian.net/*"]
+      }
+    ],
+    "options_page": "options/options.html",
+    "icons": {
+      "128": "assets/icon128.png"
+    }
+  }
+  
